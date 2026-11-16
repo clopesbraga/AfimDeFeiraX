@@ -1,7 +1,6 @@
 package com.branchh.afimdefeirax.View.Screens
 
 
-import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,15 +16,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonMenu
+import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -56,7 +57,6 @@ import com.branchh.afimdefeirax.Utils.Monitoring
 import com.branchh.afimdefeirax.View.Components.CitiesMenuComponent
 import com.branchh.afimdefeirax.View.Components.DaysOfWeekMenuComponent
 import com.branchh.afimdefeirax.View.Components.SearchNeighborHoodComponent
-import com.branchh.afimdefeirax.View.Components.TutorialShowCaseComponent
 import com.branchh.afimdefeirax.ViewModel.MapaFeirasViewModel
 import com.canopas.lib.showcase.IntroShowcase
 import com.canopas.lib.showcase.component.ShowcaseStyle
@@ -88,7 +88,9 @@ fun MapFeirasScreen(showBottomBar: (Boolean) -> Unit) {
     MapFeirasContent(showBottomBar,firebaseanalytics,viewModel)
 }
 
-@OptIn(ExperimentalMaterial3Api::class, MapsComposeExperimentalApi::class)
+@OptIn(ExperimentalMaterial3Api::class, MapsComposeExperimentalApi::class,
+    ExperimentalMaterial3ExpressiveApi::class
+)
 @Composable
 fun MapFeirasContent(
     showBottomBar: (Boolean) -> Unit,
@@ -214,47 +216,52 @@ fun MapFeirasContent(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     var showFilterMenu by remember { mutableStateOf(false) }
-
+                    var expanded by remember{mutableStateOf(false)}
                     Box {
-                        FloatingActionButton(
-                            onClick = {
-                                showFilterMenu = true
-                                firebaseanalytics?.firebaselogEvent(Monitoring.Map.MAP_MARKER_LOCALIZATION)
-                            },
-                            containerColor = Color(0xFF009688),
-                            shape = CircleShape,
-                            modifier = Modifier.padding(horizontal = 16.dp)
+                        FloatingActionButtonMenu(
+                            expanded=expanded,
+                            button={
+                                ToggleFloatingActionButton(
+                                    containerColor = { Color(0xFF009688) },
+                                    checked = expanded,
+                                    onCheckedChange = {expanded = it}
+                                ) {
+                                    Icon(
+                                        painter = painterResource(
+                                            if(expanded)R.drawable.ic_nav_btn_map else R.drawable.ic_nav_btn_map
+                                        ),
+                                        contentDescription = "Pesquisa dos tipos de feiras",
+                                        tint = if(expanded){
+                                            Color.White
+                                        }else{
+                                            Color.White                    }
+                                    )
+                                }
+                            }
                         ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_nav_btn_map),
-                                contentDescription = "Filtrar Feiras Icon",
-                                tint = Color.White
-                            )
+                            fabitems.forEach { item ->
+                                FloatingActionButtonMenuItem(
+                                    onClick = {
+                                        showFilterMenu = false
+                                        firebaseanalytics?.firebaselogEvent(Monitoring.Map.MAP_MARKER_FEIRAS)
+                                        if(item.text==TipoFeiraModel.ORGANICA.toString())
+                                            viewModel?.filterFeirasByType(TipoFeiraModel.ORGANICA)
+                                        else
+                                            viewModel?.filterFeirasByType(TipoFeiraModel.NORMAL)
+                                    },
+                                    text ={Text(item.text)},
+                                    icon = {
+                                        Icon(painter = painterResource(id = R.drawable.ic_nav_btn_map),
+                                        contentDescription = null)
+                                    },
+                                    containerColor = Color.White,
+                                    contentColor = Color(0xFF009688)
+                                )
+                            }
+
                         }
 
-                        DropdownMenu(
-                            expanded = showFilterMenu,
-                            onDismissRequest = { showFilterMenu = false }
-                        ) {
-                            DropdownMenuItem(
-                                text = { Text("Feiras Orgânicas") },
-                                onClick = {
-                                    showFilterMenu = false
-                                    firebaseanalytics?.firebaselogEvent(Monitoring.Map.MAP_MARKER_FEIRAS)
-                                    viewModel?.filterFeirasByType(TipoFeiraModel.ORGANICA)
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Feiras Tradicionais") },
-                                onClick = {
-                                    showFilterMenu = false
-                                    firebaseanalytics?.firebaselogEvent(Monitoring.Map.MAP_MARKER_FEIRAS)
-                                    viewModel?.filterFeirasByType(TipoFeiraModel.NORMAL)
-                                }
-                            )
-                        }
                     }
-
                     Box(
                          modifier = if (isInPreview) Modifier else Modifier.introShowCaseTarget(
                              index = 1,
@@ -394,9 +401,24 @@ fun MapFeirasContent(
                 }
             }
         }
+
     }
 }
 
+val fabitems = listOf(
+    FabItem(
+        text="ORGANICA",
+        iconRes = R.drawable.ic_new_logo_background
+    ),
+    FabItem(
+        text="TRADICIONAL",
+        iconRes=R.drawable.ic_nav_btn_map
+    )
+)
 
+data class FabItem(
+    val text: String,
+    val iconRes: Int
+)
 
 
