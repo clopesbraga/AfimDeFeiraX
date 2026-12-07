@@ -217,7 +217,31 @@ fun MapFeirasContent(
                 ) {
                     var showFilterMenu by remember { mutableStateOf(false) }
                     var expanded by remember{mutableStateOf(false)}
-                    Box {
+                    Box(modifier=Modifier.introShowCaseTarget(
+                        index = 2,
+                        style = ShowcaseStyle.Default.copy(
+                            backgroundColor = Color(0xFF009688),
+                            backgroundAlpha = 0.98f,
+                            targetCircleColor = Color.White,
+                        ),
+                            content={
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.tutorial_kind_of_feiras),
+                                        color = Color.White,
+                                        fontSize = 24.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = stringResource(R.string.tutorial_descritption_kind_of_feiras),
+                                        color = Color.White,
+                                        fontSize = 16.sp
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                }
+                            }
+                    )) {
                         FloatingActionButtonMenu(
                             expanded=expanded,
                             button={

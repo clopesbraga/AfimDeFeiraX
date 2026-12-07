@@ -211,7 +211,8 @@
     <string name="tutorial_description_item_historic">Aquí se muestran tus últimas tres compras realizadas para comparar</string>
     <string name="tutorial_title_days_of_week">semana de ferias</string>
     <string name="tutorial_description_days_of_week">Aquí puedes ver los días de la semana en que hay mercados en las ciudades.</string>
-
+    <string name="tutorial_kind_of_feiras">Búsqueda de mercados orgánicos</string>
+    <string name="tutorial_descritption_kind_of_feiras">Puedes buscar mercados orgánicos.</string>
 
     //CIDADES
     <string-array name="cidades">
