@@ -1,13 +1,13 @@
 [versions]
 activityComposeVersion = "1.10.1"
 activityKtx = "1.10.1"
-agp = "8.13.2"
+agp = "9.4.1"
 androidxCoreKtx = "1.16.0"
 appUpdateKtx = "2.1.0"
 composeBomVersion = "2025.04.01"
 constraintlayout = "2.2.1"
 firebaseBomVersion = "33.13.0"
-kotlin = "2.0.21"
+kotlin = "2.2.10"
 gms ="4.4.2"
 accompanistPermissions = "0.31.2-alpha"
 
@@ -56,6 +56,8 @@ crashlytics = "3.0.4"
 ui = "1.10.6"
 credentials = "1.6.0"
 googleid = "1.2.0"
+material3="1.5.0-alpha06"
+material3Version = "1.4.0"
 
 
 
@@ -104,7 +106,7 @@ lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "
 maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
-material3 = { module = "androidx.compose.material3:material3" }
+material3 = { module = "androidx.compose.material3:material3",version.ref="material3"}
 material3-window-size-class1 = { module = "androidx.compose.material3:material3-window-size-class" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
 mockito-inline = { module = "org.mockito:mockito-inline", version.ref = "mockitoInline" }
@@ -128,6 +130,7 @@ androidx-compose-ui = { group = "androidx.compose.ui", name = "ui", version.ref 
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 androidx-credentials-play-services-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleid" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3Version" }
 
 
 

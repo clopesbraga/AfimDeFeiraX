@@ -17,8 +17,13 @@ package com.branchh.afimdefeirax.View.Components
  import androidx.compose.foundation.lazy.LazyColumn
  import androidx.compose.foundation.shape.CircleShape
  import androidx.compose.material3.ExperimentalMaterial3Api
+ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.FloatingActionButton
+ import androidx.compose.material3.FloatingActionButtonMenu
+ import androidx.compose.material3.Icon
  import androidx.compose.material3.MaterialTheme
  import androidx.compose.material3.Text
+ import androidx.compose.material3.ToggleFloatingActionButton
  import androidx.compose.runtime.Composable
  import androidx.compose.runtime.getValue
  import androidx.compose.runtime.mutableStateOf
@@ -28,9 +33,11 @@ package com.branchh.afimdefeirax.View.Components
  import androidx.compose.ui.Modifier
  import androidx.compose.ui.draw.clip
  import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.vector.ImageVector
  import androidx.compose.ui.layout.ContentScale
  import androidx.compose.ui.res.painterResource
  import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.res.vectorResource
  import androidx.compose.ui.unit.dp
  import com.branchh.afimdefeirax.R
  import com.branchh.afimdefeirax.R.mipmap.ic_bandeira_saopaulo
@@ -45,8 +52,8 @@ package com.branchh.afimdefeirax.View.Components
 fun ListOfNeighborHoodComponent(
     filteredCarouselItems: List<CarouselItem>,
     selectedCity: String?,
-    viewModel: MapaFeirasViewModel,
-    analytics: FirebaseAnalyticsImpl
+    viewModel: MapaFeirasViewModel?,
+    analytics: FirebaseAnalyticsImpl?
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsDraggedAsState()
@@ -82,10 +89,10 @@ fun ListOfNeighborHoodComponent(
                         interactionSource = interactionSource,
                         indication =null,
                     ) {
-                        analytics.firebaselogEvent(Monitoring.Map.NEIGHBOR_SELECTED)
+                        analytics?.firebaselogEvent(Monitoring.Map.NEIGHBOR_SELECTED)
                         selectedItem = item
                         selectedCity?.let { city ->
-                            viewModel.geoLocalization(city,item.bairros)
+                            viewModel?.geoLocalization(city,item.bairros)
                         }
                     }
                     .padding(8.dp),
@@ -120,8 +127,8 @@ fun SearchNeighborHoodComponent(
     neighborhoodsToShow: List<String>,
     cityImages: Int,
     selectedCity: String?,
-    viewModel: MapaFeirasViewModel,
-    analytics: FirebaseAnalyticsImpl
+    viewModel: MapaFeirasViewModel?,
+    analytics: FirebaseAnalyticsImpl?
 ) {
     val filteredCarouselItems = neighborhoodsToShow.filter {
         it.contains(searchQuery, ignoreCase = true)
@@ -153,8 +160,8 @@ fun SearchNeighborHoodComponent(
     cities: Array<String>,
     index: Int,
     isSelected: Boolean,
-    viewModel: MapaFeirasViewModel,
-    analytics:FirebaseAnalyticsImpl
+    viewModel: MapaFeirasViewModel?,
+    analytics: FirebaseAnalyticsImpl?
 ) {
     Text(
         text = cities[index],
@@ -168,12 +175,12 @@ fun SearchNeighborHoodComponent(
                 shape = MaterialTheme.shapes.medium
             )
             .clickable {
-                analytics.firebaselogEvent(Monitoring.Map.CITY_SELECTED)
-                viewModel.onCityChange(cities[index])
-                viewModel.onNeighborhoodSelected(
+                analytics?.firebaselogEvent(Monitoring.Map.CITY_SELECTED)
+                viewModel?.onCityChange(cities[index])
+                viewModel?.onNeighborhoodSelected(
                     viewModel.neighborhoodsMap[cities[index]]?.toList() ?: emptyList()
                 )
-                viewModel.onCityImageChange(Flags[cities[index]] ?:ic_bandeira_saopaulo)
+                viewModel?.onCityImageChange(Flags[cities[index]] ?:ic_bandeira_saopaulo)
             }
             .padding(horizontal = 16.dp, vertical = 0.dp)
     )
@@ -184,8 +191,8 @@ fun DaysOfWeekMenuComponent(
     daysOfWeek: Array<String>,
     index: Int,
     isSelected: Boolean,
-    viewModel: MapaFeirasViewModel,
-    analytics:FirebaseAnalyticsImpl
+    viewModel: MapaFeirasViewModel?,
+    analytics: FirebaseAnalyticsImpl?
 ) {
     Text(
         text = daysOfWeek[index],
@@ -199,8 +206,8 @@ fun DaysOfWeekMenuComponent(
                 shape = MaterialTheme.shapes.medium
             )
             .clickable {
-                analytics.firebaselogEvent(Monitoring.Map.DAY_OF_WEEK_SELECTED)
-                viewModel.onDayOfWeekSelected(daysOfWeek.get(index))
+                analytics?.firebaselogEvent(Monitoring.Map.DAY_OF_WEEK_SELECTED)
+                viewModel?.onDayOfWeekSelected(daysOfWeek.get(index))
             }
             .padding(horizontal = 16.dp, vertical = 0.dp)
     )

@@ -25,6 +25,7 @@ import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +43,8 @@ import androidx.compose.ui.Alignment
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import com.branchh.afimdefeirax.R
@@ -62,7 +65,7 @@ object quantidade {
 object preco {
     const val PRECO_INICIAL = 0
     const val PRECO_MINIMO = 0
-    const val PRECO_MAXIMO = 10000
+    const val PRECO_MAXIMO = 1000000
 }
 
 
@@ -122,10 +125,14 @@ fun ButtonMeasureComponent(
         Text(unidade, color = Color.Black)
     }
 }
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun SeletorPrecoComponent(onValueChange: (Int) -> Unit) {
+fun SeletorPrecoComponent(
+    initialValue: Int = PRECO_INICIAL,
+    onValueChange: (Int) -> Unit
+) {
 
-    var currentValue by remember { mutableIntStateOf(PRECO_INICIAL) }
+    var currentValue by remember { mutableIntStateOf(initialValue) }
 
     fun formatPrice(value: Int): String {
         return "%.2f".format(value / 100.0).replace('.', ',')
@@ -153,7 +160,9 @@ fun SeletorPrecoComponent(onValueChange: (Int) -> Unit) {
             Icon(imageVector = Icons.Filled.Remove, contentDescription = "diminui")
         }
 
-        Text(text = "R$ ", style = MaterialTheme.typography.bodyLarge)
+        Text(text ="R$",style = MaterialTheme.typography.bodySmall)
+
+        Spacer(modifier = Modifier.width(4.dp))
 
         BasicTextField(
             value = textFieldValue,
@@ -176,7 +185,7 @@ fun SeletorPrecoComponent(onValueChange: (Int) -> Unit) {
                 color = Color.Black
             ),
             modifier = Modifier
-                .width(120.dp)
+                .width(82.dp)
                 .padding(vertical = 8.dp),
             singleLine = true
         )
@@ -213,5 +222,45 @@ fun MessageNoPrice(showDialog: Boolean,onDismiss:() ->Unit) {
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SeletorPesoComponentPreview() {
+    Surface(modifier = Modifier.padding(16.dp)) {
+        SeletorPesoComponent(onValueChange = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ButtonMeasureComponentPreview() {
+    Surface(modifier = Modifier.padding(16.dp)) {
+        ButtonMeasureComponent(unidade = "KG", selectedMeasure = "KG", onSelected = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SeletorPrecoComponentPreview() {
+    Surface(modifier = Modifier.padding(16.dp)) {
+        SeletorPrecoComponent(onValueChange = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SeletorPrecoComponentAltoPreview() {
+    Surface(modifier = Modifier.padding(16.dp)) {
+        SeletorPrecoComponent(initialValue = 2000, onValueChange = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SeletorPrecoComponentMaximoPreview() {
+    Surface(modifier = Modifier.padding(16.dp)) {
+        SeletorPrecoComponent(initialValue = 100000, onValueChange = {})
     }
 }
