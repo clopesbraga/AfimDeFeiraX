@@ -57,12 +57,12 @@ flavorDimensions "default"
     productFlavors{
         create("dev"){
             dimension = "default"
-            versionName "1.5.4"
+            versionName "1.5.5"
 
         }
         create("prod"){
             dimension = "default"
-            versionName "3.1.4"
+            versionName "3.2.0"
         }
     }
 
@@ -96,6 +96,8 @@ flavorDimensions "default"
     }
     buildFeatures {
         compose true
+        buildConfig = true
+        resValues = true
     }
     namespace 'com.branchh.afimdefeirax'
 
@@ -244,6 +246,7 @@ dependencies {
 dependencies {
 
 
+    implementation libs.androidx.compose.material3
     implementation libs.androidx.compose.ui
     implementation(libs.androidx.espresso.core)
     testImplementation(libs.androidx.runner)

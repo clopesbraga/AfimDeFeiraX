@@ -37,6 +37,7 @@ class ListProductsShared(context: Context):ISharedListProdutos {
 
     override fun updateItem(context: Context, updatedItem: Produtos) {
         val items = loadItems(context).toMutableList()
+        items.removeAll { it.itemName == updatedItem.itemName }
         items.add(updatedItem)
         saveItems(context, items)
     }
