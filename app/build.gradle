@@ -57,12 +57,12 @@ flavorDimensions "default"
     productFlavors{
         create("dev"){
             dimension = "default"
-            versionName "1.5.4"
+            versionName "1.5.5"
 
         }
         create("prod"){
             dimension = "default"
-            versionName "3.1.5"
+            versionName "3.2.0"
         }
     }
 
